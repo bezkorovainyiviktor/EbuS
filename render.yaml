@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ebus-transport-platform
+    env: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 20.x
+      - key: NEXT_TELEMETRY_DISABLED
+        value: 1

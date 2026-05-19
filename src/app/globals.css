@@ -1,26 +1,126 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-bg-primary: #070A13;
+  --color-bg-secondary: #0E1325;
+  --color-bg-tertiary: #161D3A;
+  
+  --color-brand-blue: #3A86FF;
+  --color-brand-blue-hover: #2563EB;
+  --color-brand-amber: #FFBE0B;
+  --color-brand-amber-hover: #E5A900;
+  --color-brand-green: #10B981;
+  
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+  
+  --color-glass-bg: rgba(14, 19, 37, 0.6);
+  --color-glass-border: rgba(255, 255, 255, 0.06);
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-bus-drive: busDrive 4s infinite ease-in-out alternate;
+  --animate-pulse-glow: pulse-glow 3s infinite ease-in-out;
+  --animate-spin-slow: spin 15s linear infinite;
+  --animate-dash: dash 2s linear infinite;
+  
+  --font-heading: var(--font-montserrat);
+  --font-sans: var(--font-inter);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes busDrive {
+  0% { transform: translateX(-10px) rotate(0.5deg); }
+  100% { transform: translateX(10px) rotate(-0.5deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 15px rgba(58, 134, 255, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(58, 134, 255, 0.6); }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -40;
   }
 }
 
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070A13;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3A86FF;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #070A13;
+  color: #FFFFFF;
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism Classes */
+.glass-effect {
+  background: rgba(14, 19, 37, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-effect-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-effect-hover:hover {
+  background: rgba(22, 29, 58, 0.8);
+  border-color: rgba(58, 134, 255, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Text Gradients */
+.gradient-text-blue {
+  background: linear-gradient(135deg, #3A86FF 0%, #8B5CF6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-amber {
+  background: linear-gradient(135deg, #FFBE0B 0%, #FF007A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Loader Styles */
+.spinner {
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  border-top: 3px solid #3A86FF;
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
